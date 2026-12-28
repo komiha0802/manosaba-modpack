@@ -1,0 +1,13 @@
+name = "Manosaba25MOD"
+author = "komiha0802"
+version = "0.13.7"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "813d90f02324e146979e55f30234a243dcdb0d7aaaa62320eeea5ba8410430a7"
+
+[versions]
+fabric = "0.18.1"
+minecraft = "1.21.10"

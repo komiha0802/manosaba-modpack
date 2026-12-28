@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manosaba25MOD｜安裝與自動更新教學</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">Minecraft 1.21.10 · Fabric 0.18.1</div>
+      <h1>Manosaba25MOD 測試安裝中心</h1>
+      <p class="subtitle">
+        透過 Prism Launcher 搭配 Packwiz，只要首次匯入實例，之後每次點擊「啟動遊戲」都會自動同步最新版 <code>manosabaplus-client</code>。
+      </p>
+      <div class="meta-row">
+        <span class="badge" id="pack-version">目前版本：讀取中…</span>
+        <span class="badge badge-muted">客戶端自動同步</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./downloads/Manosaba25MOD-Prism-Template.zip" download>
+          下載 Prism 實例範本 (.zip)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest" target="_blank" rel="noopener">
+          下載 packwiz-installer-bootstrap.jar
+        </a>
+        <a class="btn btn-ghost" href="https://komiha0802.github.io/monosaba-wiki/#home" target="_blank" rel="noopener">
+          前往百科 Wiki
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>一、快速複製設定資訊</h2>
+        <div class="copy-item">
+          <div class="copy-label">Packwiz 清單網址（pack.toml）</div>
+          <div class="copy-box">
+            <code id="pack-url">https://komiha0802.github.io/manosaba-modpack/pack.toml</code>
+            <button type="button" class="copy-btn" data-copy="pack-url">複製</button>
+          </div>
+        </div>
+        <div class="copy-item">
+          <div class="copy-label">Prism 啟動前指令（Pre-launch command）</div>
+          <div class="copy-box">
+            <code id="prelaunch-cmd">"$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://komiha0802.github.io/manosaba-modpack/pack.toml</code>
+            <button type="button" class="copy-btn" data-copy="prelaunch-cmd">複製</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>二、首次安裝步驟（只需做一次）</h2>
+        <ol class="steps">
+          <li>
+            <strong>安裝 Prism Launcher 與 Java 21</strong>
+            <p>
+              前往 <a href="https://prismlauncher.org/" target="_blank" rel="noopener">prismlauncher.org</a> 下載並登入正版 Minecraft 帳號。
+              若啟動器提醒 Java 版本，請在設定中勾選自動管理 Java（使用 Java 21）。
+            </p>
+          </li>
+          <li>
+            <strong>匯入實例範本</strong>
+            <p>
+              下載上方 <code>Manosaba25MOD-Prism-Template.zip</code>，在 Prism Launcher 點選
+              <strong>Add Instance（新增實例） → Import from zip</strong>，選取該壓縮檔即可。
+              實例已預先設定好 Minecraft <code>1.21.10</code>、Fabric Loader <code>0.18.1</code>、記憶體配置與啟動前自動更新指令。
+            </p>
+          </li>
+          <li>
+            <strong>補齊啟動器外掛與一次性基礎檔案</strong>
+            <p>在該實例上按右鍵 → <strong>Folder（開啟資料夾）</strong>，進入 <code>minecraft/</code> 確認有以下項目：</p>
+            <ul class="checklist">
+              <li><code>packwiz-installer-bootstrap.jar</code>：放在 <code>minecraft/</code> 根目錄（負責開機自動更新）。</li>
+              <li><code>mods/</code>：放入群組提供的基礎依賴模組（Fabric API、Simple Voice Chat、chat_heads 等）。<strong>不需手動放 <code>manosabaplus-client</code></strong>，開機會自動下載。</li>
+              <li><code>manosabaplus_assets/</code>：放入一次性原作音畫與圖鑑資源包（約 332 MB）。漏掉的話仍可進遊戲，但會沒有 BGM、音效與圖鑑插圖。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>點擊 Launch（啟動）即可自動同步</strong>
+            <p>
+              啟動前會先跳出一個小視窗檢查雲端清單，發現新版會自動移除舊的 <code>manosabaplus-client-*.jar</code> 並下載最新版，完成後自動進入遊戲。
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>三、日常更新方式</h2>
+        <p class="plain">
+          不需要重新下載壓縮檔，也不用覆蓋任何檔案。<strong>只要關閉遊戲後重新按「Launch（啟動）」</strong>，就會在 1～2 秒內自動同步到最新版本。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>四、常見問題排解</h2>
+        <div class="faq">
+          <details open>
+            <summary>手動已經有實例，不想重新匯入怎麼辦？</summary>
+            <p>
+              直接把 <code>packwiz-installer-bootstrap.jar</code> 丟進你原本實例的 <code>minecraft/</code> 資料夾，
+              然後在實例右鍵 → <strong>Edit（編輯） → Settings（設定） → Custom Commands（自訂指令）</strong>，
+              勾選覆寫並在 <strong>Pre-launch command</strong> 貼上上方指令即可。
+            </p>
+          </details>
+          <details>
+            <summary>進遊戲後沒有音樂或圖鑑圖片？</summary>
+            <p>
+              請確認 <code>minecraft/manosabaplus_assets/</code> 是否存在，且裡面直接包含資源檔（不要多套一層壓縮資料夾）。
+            </p>
+          </details>
+          <details>
+            <summary>啟動時自動更新卡住或失敗？</summary>
+            <p>
+              先確認瀏覽器能否打開 <code>https://komiha0802.github.io/manosaba-modpack/pack.toml</code>。
+              若網路暫時異常，可先暫時取消勾選 Custom Commands 直接離線啟動測試。
+            </p>
+          </details>
+          <details>
+            <summary>按 O 開手機、按 G 切換技能顯示卡</summary>
+            <p>
+              進伺服器後可按 <code>O</code> 開啟魔女圖鑑終端（證物、檔案、百科、地圖、魔法、設定），按 <code>G</code> 可隨時顯示或隱藏右側技能簡介卡。
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Manosaba25MOD · 由 Packwiz 1.1.0 + GitHub Pages 提供自動同步</span>
+      <a href="https://github.com/komiha0802/manosaba-modpack" target="_blank" rel="noopener">GitHub 倉庫</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      fetch('./pack.toml', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (txt) {
+          var m = txt.match(/version\s*=\s*"([^"]+)"/);
+          var el = document.getElementById('pack-version');
+          if (el) el.textContent = m ? '目前版本：v' + m[1] : '目前版本：待發佈';
+        })
+        .catch(function () {
+          var el = document.getElementById('pack-version');
+          if (el) el.textContent = '目前版本：本機預覽';
+        });
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-copy');
+          var el = document.getElementById(targetId);
+          if (!el) return;
+          var text = el.textContent.trim();
+          var done = function () {
+            var old = btn.textContent;
+            btn.textContent = '已複製';
+            setTimeout(function () { btn.textContent = old; }, 1400);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
