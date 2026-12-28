@@ -36,7 +36,7 @@ if ($IncludeBaseMods -and (Test-Path (Join-Path $SourceInstance "mods"))) {
     Get-ChildItem -Path (Join-Path $SourceInstance "mods") -Filter "*.jar" -File |
         Where-Object { $_.Name -notlike "manosabaplus-client-*.jar" } |
         ForEach-Object {
-            Copy-Item $_.FullName (Join-Path $StageDir "minecraft\mods\") -Force
+            Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $StageDir "minecraft\mods") -Force
         }
     Write-Host "[Template] 已包含基礎依賴模組（已排除 manosabaplus-client，由 Packwiz 自動同步）" -ForegroundColor Cyan
 }
