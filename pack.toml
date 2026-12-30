@@ -1,12 +1,12 @@
 name = "Manosaba25MOD"
 author = "komiha0802"
-version = "0.13.29"
+version = "0.13.30"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "5b4c38096d95e1de2232f1302b73ba15d8d9609f187cd403c560990105620438"
+hash = "fbcce5c6a3b8873ac7c4b4ecb7a0b4af8b02c07c13f7e5cbb373f5baa795bc08"
 
 [versions]
 fabric = "0.18.1"
