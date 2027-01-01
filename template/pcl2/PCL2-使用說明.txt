@@ -1,0 +1,28 @@
+Manosaba25MOD - PCL2 一鍵自動更新包 使用說明
+==================================================
+
+這組更新包與 Prism Launcher 共用同一個 Packwiz 更新源：
+https://komiha0802.github.io/manosaba-modpack/pack.toml
+
+【安裝步驟（只需做一次）】
+1. 解壓本壓縮檔，裡面共有 3 個檔案：
+   - packwiz-installer-bootstrap.jar
+   - 更新Manosaba模組.bat
+   - PCL2-使用說明.txt
+2. 把「packwiz-installer-bootstrap.jar」與「更新Manosaba模組.bat」放到 mods 資料夾的「上一層」：
+   - 如果 PCL2 有開「版本隔離」：放到 .minecraft\versions\<你的版本名稱>\
+   - 如果 PCL2 沒開「版本隔離」：放到 .minecraft\
+3. 確認該遊戲版本為 Minecraft 1.21.10 + Fabric Loader 0.18.1，
+   並已放入群組提供的基礎依賴模組（Fabric API、Simple Voice Chat 等）。
+   ※ 不需要手動放 manosabaplus-client，更新工具會自動下載並移除舊版。
+
+【日常更新方式】
+每次伺服器通知有客戶端更新時：
+1. 先關閉遊戲。
+2. 雙擊執行「更新Manosaba模組.bat」。
+3. 看到「[完成] 已同步至最新版本！」後，再打開 PCL2 啟動遊戲即可。
+
+【進階：想讓 PCL2 啟動前自動執行？】
+若你的 PCL2 版本支援「啟動前執行命令」，可在版本設定的進階選項中填入：
+java -jar packwiz-installer-bootstrap.jar https://komiha0802.github.io/manosaba-modpack/pack.toml
+（請確保工作目錄對應 mods 上一層資料夾，且系統找得到 java。）
