@@ -1,5 +1,5 @@
 hash-format = "sha256"
 
 [[files]]
-file = "mods/manosabaplus-client-0.13.39.jar"
-hash = "4617f2fa13a68b6dcf6a7572b6c17ac2be6bf0fc06a28a048f74324a00aff1b2"
+file = "mods/manosabaplus-client-0.13.40.jar"
+hash = "63ad940ed57b3a7c668c72846498f2042a07aa290e8205a844e9d07bc713686b"
